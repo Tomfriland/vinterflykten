@@ -385,7 +385,7 @@ const dark=h=>h>=16.5||h<6.5;
 /* ───────── Gränssnitt ───────── */
 /* Testläge under utvecklingen: låser värme, mat och ork på max. Sparas för sig, så det gäller även nya spel */
 /* Testläget syns inte på den publika sidan, om man inte lägger till ?test i adressen */
-const DEV=!/\.github\.io$/.test(location.hostname)||/[?&]test\b/.test(location.search);$('btest').hidden=!DEV;let TEST=false;try{TEST=DEV&&localStorage.getItem('vinterflykten-test')==='1'}catch(e){}
+const DEV=!/\.(github\.io|pages\.dev)$/.test(location.hostname)||/[?&]test\b/.test(location.search);$('btest').hidden=!DEV;let TEST=false;try{TEST=DEV&&localStorage.getItem('vinterflykten-test')==='1'}catch(e){}
 function lockBars(){if(TEST&&mode==='play'){S.w=S.f=S.o=100;S.test=1}}
 function showTest(){$('btest').classList.toggle('on',TEST);$('btest').setAttribute('aria-pressed',TEST)}
 $('btest').onclick=()=>{audio();TEST=!TEST;try{localStorage.setItem('vinterflykten-test',TEST?'1':'0')}catch(e){}showTest();hud();toast(TEST?'Testläge på: värme, mat och ork låsta på max':'Testläge av')};showTest();
@@ -1262,7 +1262,7 @@ function fishEnd(t){FI.st='end';FI.n++;mtx.textContent=t;mbtn.style.background='
 mbtn.addEventListener('pointerdown',e=>{if(FI){e.preventDefault();e.stopImmediatePropagation();fishPull()}},true);
 
 /* ───────── Sparfil ───────── */
-const PUB=/\.github\.io$/.test(location.hostname),WEB='https://tomfriland.github.io/vinterflykten/';
+const PUB=/\.(github\.io|pages\.dev)$/.test(location.hostname),WEB='https://tomfriland.github.io/vinterflykten/';
 const okSave=o=>!!o&&typeof o==='object'&&!!o.S&&[o.S.x,o.S.z,o.S.day,o.S.h].every(Number.isFinite)&&typeof o.S.inv==='object'&&Array.isArray(o.S.byg)&&(!o.S.npc||Array.isArray(o.S.npc));
 const nowSave=()=>{if(mode==='play'&&S){S.x=P.x;S.z=P.z;save();return{S,CP}}return load()};
 async function exportSave(){const d=nowSave();if(!d?.S)return;const f=new File([JSON.stringify({vinterflykten:1,...d})],`vinterflykten-dag-${d.S.day}.json`,{type:'application/json'});
