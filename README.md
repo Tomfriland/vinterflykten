@@ -2,7 +2,7 @@
 
 Ett överlevnadsspel i 3D som körs direkt i webbläsaren. Hugg ved, bygg hus, tillverka verktyg och klara trettio dagar i vinterskogen.
 
-**Spela:** https://tomfriland.github.io/vinterflykten/
+**Spela:** https://vinterflykten.pages.dev/
 
 Allt ligger i `index.html`. Sparningen lagras i spelarens egen webbläsare. Inget byggsteg behövs.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Vinterflykten</title>
 <meta name="description" content="Gratis överlevnadsspel i 3D på svenska. Hugg ved, bygg ditt eget hus, tillverka det du behöver och klara trettio dagar i vinterskogen.">
-<meta property="og:title" content="Vinterflykten"><meta property="og:type" content="website"><meta property="og:description" content="Bygg, samla och överlev trettio dagar i vinterskogen. Gratis i webbläsaren."><meta property="og:url" content="https://tomfriland.github.io/vinterflykten/"><meta property="og:image" content="https://tomfriland.github.io/vinterflykten/lib/bild.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Vinterflykten"><meta property="og:type" content="website"><meta property="og:description" content="Bygg, samla och överlev trettio dagar i vinterskogen. Gratis i webbläsaren."><meta property="og:url" content="https://vinterflykten.pages.dev/"><meta property="og:image" content="https://vinterflykten.pages.dev/lib/bild.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#12323c"><meta name="apple-mobile-web-app-title" content="Vinterflykten"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="lib/ikon-192.png"><link rel="apple-touch-icon" href="lib/ikon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -1297,7 +1297,7 @@ function fishEnd(t){FI.st='end';FI.n++;mtx.textContent=t;mbtn.style.background='
 mbtn.addEventListener('pointerdown',e=>{if(FI){e.preventDefault();e.stopImmediatePropagation();fishPull()}},true);
 
 /* ───────── Sparfil ───────── */
-const PUB=/\.(github\.io|pages\.dev)$/.test(location.hostname),WEB='https://tomfriland.github.io/vinterflykten/';
+const PUB=/\.(github\.io|pages\.dev)$/.test(location.hostname),WEB='https://vinterflykten.pages.dev/',HOME_=location.hostname==='vinterflykten.pages.dev';
 const okSave=o=>!!o&&typeof o==='object'&&!!o.S&&[o.S.x,o.S.z,o.S.day,o.S.h].every(Number.isFinite)&&typeof o.S.inv==='object'&&Array.isArray(o.S.byg)&&(!o.S.npc||Array.isArray(o.S.npc));
 const nowSave=()=>{if(mode==='play'&&S){S.x=P.x;S.z=P.z;save();return{S,CP}}return load()};
 async function exportSave(){const d=nowSave();if(!d?.S)return;const f=new File([JSON.stringify({vinterflykten:1,...d})],`vinterflykten-dag-${d.S.day}.json`,{type:'application/json'});
@@ -1311,8 +1311,8 @@ function importSave(){const i=document.createElement('input');i.type='file';i.ac
 const pipe=async(b,T)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(T)).arrayBuffer());
 async function packSave(d){const u=await pipe(new TextEncoder().encode(JSON.stringify(d)),new CompressionStream('deflate-raw'));let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 async function unpackSave(t){const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(await pipe(Uint8Array.from(s,c=>c.charCodeAt(0)),new DecompressionStream('deflate-raw'))))}
-function saveSheet(){const d=nowSave();sheet('Sparfil',['Spelet sparas av sig själv i den här webbläsaren. Med en sparfil kan du flytta det till en annan enhet eller ha en reservkopia.'],[{l:'Spara till fil',d:d?.S?`Dag ${d.S.day}`:'Inget spel att spara än',off:!d?.S,cls:'main',f:exportSave},{l:'Läs in en sparfil',f:importSave},back],PUB||!d?.S?'':'<a id="flytt" class="opt" target="_blank" rel="noopener" hidden style="margin-top:16px;color:inherit;text-decoration:none"><strong>Flytta spelet till webbsidan</strong><small>Öppnar sidan med din sparning</small></a>');
-  if(!PUB&&d?.S)packSave(d).then(t=>{const a=$('flytt');if(a){a.href=WEB+'#spar='+t;a.hidden=false}}).catch(()=>{})}
+function saveSheet(){const d=nowSave();sheet('Sparfil',['Spelet sparas av sig själv i den här webbläsaren. Med en sparfil kan du flytta det till en annan enhet eller ha en reservkopia.'],[{l:'Spara till fil',d:d?.S?`Dag ${d.S.day}`:'Inget spel att spara än',off:!d?.S,cls:'main',f:exportSave},{l:'Läs in en sparfil',f:importSave},back],HOME_||!d?.S?'':'<a id="flytt" class="opt" target="_blank" rel="noopener" hidden style="margin-top:16px;color:inherit;text-decoration:none"><strong>Flytta spelet till vinterflykten.pages.dev</strong><small>Öppnar sidan med din sparning</small></a>');
+  if(!HOME_&&d?.S)packSave(d).then(t=>{const a=$('flytt');if(a){a.href=WEB+'#spar='+t;a.hidden=false}}).catch(()=>{})}
 async function hashSave(){const m=/^#spar=([\w-]+)$/.exec(location.hash);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}let o=null;try{o=await unpackSave(m[1])}catch(e){}takeSave(o)}
 
 /* Start */
